@@ -44,6 +44,25 @@ Configure your IDE to connect to the server:
 
 > **VS Code note:** Use `http://localhost:6202` if HTTPS with a self-signed certificate fails.
 
+## Docker
+
+`Dockerfile` is located directly in the project directory: `src/CodeStandards/CodeStandards.McpServer/Dockerfile`.
+
+Build image from repository root:
+
+```bash
+docker build -f src/CodeStandards/CodeStandards.McpServer/Dockerfile -t codestandards-mcp:local .
+```
+
+Run container:
+
+```bash
+docker run --rm -p 8080:8080 codestandards-mcp:local
+```
+
+Server endpoint inside container:
+- `http://localhost:8080`
+
 ## Documentation coverage
 
 | Domain | Documents |

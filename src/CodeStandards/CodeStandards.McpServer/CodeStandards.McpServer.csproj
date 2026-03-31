@@ -14,6 +14,8 @@
 
     <!-- Set up the MCP server to be a single file executable -->
     <PublishSingleFile>true</PublishSingleFile>
+    <EnableSdkContainerDebugging>True</EnableSdkContainerDebugging>
+    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:10.0</ContainerBaseImage>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,6 +30,9 @@
     <EmbeddedResource Include="..\..\..\frontend\*.md">
       <Link>docs\frontend\%(Filename)%(Extension)</Link>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ContainerPort Include="8081" />
   </ItemGroup>
 
 </Project>

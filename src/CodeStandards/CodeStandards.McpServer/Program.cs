@@ -9,6 +9,8 @@ builder.Services
 
 var app = builder.Build();
 app.MapMcp();
-app.UseHttpsRedirection();
+
+if (!builder.Configuration.GetValue("DisableHttpsRedirection", false))
+    app.UseHttpsRedirection();
 
 await app.RunAsync();
