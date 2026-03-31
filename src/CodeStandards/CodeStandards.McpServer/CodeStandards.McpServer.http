@@ -1,0 +1,187 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@HostAddress = https://localhost:5024
+
+### search_standards — znajdź trafne sekcje po słowach kluczowych (główne narzędzie)
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+        "name": "search_standards",
+        "arguments": {
+            "query": "JWT bearer authentication middleware",
+            "domain": "backend",
+            "maxResults": 5
+        }
+    }
+}
+
+###
+
+### search_standards — frontend: wyszukiwanie w standardach React/TypeScript
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+        "name": "search_standards",
+        "arguments": {
+            "query": "form validation with Zod",
+            "domain": "frontend",
+            "maxResults": 5
+        }
+    }
+}
+
+###
+
+### search_standards — cross-stack: wyszukiwanie w obu domenach
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+        "name": "search_standards",
+        "arguments": {
+            "query": "API error ProblemDetails",
+            "domain": "both",
+            "maxResults": 5
+        }
+    }
+}
+
+###
+
+### get_standard_document — pobierz pełny dokument po ID
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+        "name": "get_standard_document",
+        "arguments": {
+            "documentId": "FE-STD-005"
+        }
+    }
+}
+
+###
+
+### get_standard_document — pobierz dokument po nazwie pliku
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+        "name": "get_standard_document",
+        "arguments": {
+            "documentId": "04-security-and-access.md"
+        }
+    }
+}
+
+###
+
+### list_standards — wylistuj wszystkie dostępne standardy (obie domeny)
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+        "name": "list_standards",
+        "arguments": {
+            "domain": "both"
+        }
+    }
+}
+
+###
+
+### list_standards — tylko standardy backend
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/call",
+    "params": {
+        "name": "list_standards",
+        "arguments": {
+            "domain": "backend"
+        }
+    }
+}
+
+###
+
+### get_quick_reference — tabela routing zadań dla frontendu
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+        "name": "get_quick_reference",
+        "arguments": {
+            "domain": "frontend"
+        }
+    }
+}
+
+###
+
+### get_quick_reference — tabela routing zadań dla backendu
+POST {{HostAddress}}/
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+
+{
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "tools/call",
+    "params": {
+        "name": "get_quick_reference",
+        "arguments": {
+            "domain": "backend"
+        }
+    }
+}
